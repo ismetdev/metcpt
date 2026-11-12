@@ -178,13 +178,10 @@ history, issues, releases and tags. GitHub redirects the old URL.
 ## D11. Public repository, no GitHub token
 
 **Decision.** The repo is public. The update checker runs unauthenticated. The
-`METCPT_GITHUB_TOKEN` support in [metcpt.php](../metcpt.php) is kept but is a
-no-op unless the constant is defined in `wp-config.php`.
+plugin has no token code and never expects one.
 
-**Why.** Owner's decision, 2026-07-09. A private repo needed a token in
-`wp-config.php` with a hard expiry of 31 Dec 2026, and its silent failure mode was
-that auto-updates would just stop with no error. Making the repo public removed the
-token, the expiry and the failure mode.
+**Why.** Owner's decision, 2026-07-09. A public repo needs no credentials for
+updates, so there is no secret to store, renew or leak.
 
 ---
 

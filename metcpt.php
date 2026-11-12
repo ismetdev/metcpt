@@ -39,14 +39,6 @@ function metcpt_bootstrap_updater() {
     );
     $update_checker->setBranch( 'main' );
 
-    // Authenticate with GitHub when a token is provided (required for private repos).
-    // The token is defined in wp-config.php as METCPT_GITHUB_TOKEN and is never
-    // committed to the repository. If it is absent, the checker runs unauthenticated,
-    // which still works while the repository is public.
-    if ( defined( 'METCPT_GITHUB_TOKEN' ) && METCPT_GITHUB_TOKEN ) {
-        $update_checker->setAuthentication( METCPT_GITHUB_TOKEN );
-    }
-
     $update_checker->getVcsApi()->enableReleaseAssets();
 
     return $update_checker;
