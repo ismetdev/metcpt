@@ -4,7 +4,7 @@ Tags: corporate, events, careers, tenders, listings
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.7.1
+Stable tag: 1.8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -41,6 +41,14 @@ Yes, but it works best with themes that support modern WordPress templating.
 Yes. Developers can override or customize templates as needed.
 
 == Changelog ==
+
+= 1.8.0 =
+
+* New: modern events list. Add `view="modern"` to `[events_list]`, for example `[events_list view="modern" order="DESC"]`. It adds search, Upcoming, Past and All tabs, a year filter and a live count, with no page reload. Upcoming events show as cards (3 columns on desktop, 2 on tablet, 1 on mobile). Past events show as a compact timeline grouped by month, newest first.
+* New: Add to calendar on upcoming events (Google Calendar, Outlook and an .ics download), and a Register button when the event has an RSVP link. The .ics comes from `/?metcpt_ics=POST_ID` and works for published events only. Times are read from the free-text event time (for example "7.30PM - 11.30PM"). If the time cannot be read, the event is added as an all-day event.
+* New: attributes `default_tab` (upcoming, past or all) and `show_search` (yes or no) for the modern view. Without `default_tab` the list opens on Upcoming, or on Past when nothing is upcoming.
+* New: schema.org Event data (JSON-LD) for the listed events.
+* `[events_list]` without `view`, or with `view="classic"`, is unchanged. The new CSS and JS load only on pages that use `view="modern"`.
 
 = 1.7.1 =
 
@@ -122,6 +130,10 @@ Yes. Developers can override or customize templates as needed.
 * Polished archive pages for Events, Tenders, and Careers
 
 == Upgrade Notice ==
+
+= 1.8.0 =
+
+Adds an optional modern view for [events_list] (view="modern"). Existing pages look the same. No action required.
 
 = 1.7.1 =
 

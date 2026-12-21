@@ -70,6 +70,9 @@ class MetCPT {
         if ( ! is_admin() ) {
             require_once METCPT_PATH . 'includes/posts/shortcode-general.php';
             require_once METCPT_PATH . 'includes/posts/shortcode-news-grid.php';
+            require_once METCPT_PATH . 'includes/events/event-time.php';
+            require_once METCPT_PATH . 'includes/events/calendar.php';
+            require_once METCPT_PATH . 'includes/events/shortcode-modern.php';
             require_once METCPT_PATH . 'includes/events/shortcode-list.php';
             require_once METCPT_PATH . 'includes/events/summary-block.php';
             require_once METCPT_PATH . 'includes/events/templates.php';

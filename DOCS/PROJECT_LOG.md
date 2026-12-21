@@ -17,6 +17,10 @@ unusually detailed. Dates are commit dates unless marked as an attribution.
 
 ---
 
+## 2026-12-21, v1.8.0, modern events list (built, not released)
+
+`[events_list view="modern"]`: client-side tabs (Upcoming, Past, All), search, year filter, live count; cards for upcoming, month timeline for past; Add to calendar (Google, Outlook, .ics from `/?metcpt_ics=ID`, times in UTC); one Event JSON-LD block. Classic output is byte-identical to 1.7.1 (checked by comparing both functions in one WP process). Free-text `event_time` is read by `metcpt_parse_event_time()`, unreadable means all-day. Tested on a scratch WordPress with fixtures, not on a live site.
+
 ## 2026-09-16, v1.7.0, Bulk Posts Importer (this machine, Ismet Office)
 
 New admin screen, MetCPT > Bulk Posts Importer: upload a CSV of ready-written

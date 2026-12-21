@@ -13,10 +13,19 @@ function metcpt_events_list_shortcode( $atts ) {
             'order'          => 'ASC',
             'show_excerpt'   => 'yes',
             'show_date'      => 'yes',
+            'view'           => 'classic',
+            'default_tab'    => '',
+            'show_search'    => 'yes',
         ),
         $atts,
         'events_list'
     );
+
+    // view="modern" renders the tabbed list. Anything else keeps the classic
+    // timeline below, unchanged.
+    if ( 'modern' === strtolower( sanitize_text_field( $atts['view'] ) ) ) {
+        return metcpt_events_render_modern( $atts );
+    }
 
     $today  = date( 'Y-m-d' );
     $filter = sanitize_text_field( $atts['filter'] );

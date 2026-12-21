@@ -31,7 +31,7 @@ jobs:
           # unpacks to wp-content/plugins/metcpt/ on the target site. Plain
           # cp + zip keeps forward-slash paths, always valid on Linux/WordPress.
           mkdir -p build/metcpt
-          for item in $(ls -A | grep -vE '^(\.git|\.github|\.gitattributes|\.gitignore|\.claude|\.editorconfig|node_modules|build|DOCS|PLAN|CLAUDE\.md|PROJECT_AUDIT_AND_CONTEXT\.md|composer\.json|composer\.lock|phpcs\.xml\.dist)$'); do
+          for item in $(ls -A | grep -vE '^(\.git|\.github|\.gitattributes|\.gitignore|\.claude|\.editorconfig|node_modules|build|DOCS|PLAN|CLAUDE\.md|PROJECT_AUDIT_AND_CONTEXT\.md|tests|composer\.json|composer\.lock|phpcs\.xml\.dist)$'); do
             cp -r "$item" build/metcpt/
           done
           cd build

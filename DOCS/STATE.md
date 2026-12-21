@@ -9,7 +9,7 @@ Last updated: 2026-09-16
 
 | | |
 |---|---|
-| Shipped version | **1.7.0** |
+| Shipped version | **1.7.1** (1.8.0 built, not released) |
 | Repository | https://github.com/ismetdev/metcpt (public) |
 | Branch | `main` |
 | Tags | `v1.0.0`, `1.0.3`, `v1.0.4`, `v1.1.0`, `v1.2.0`, `v1.2.1`, `v1.2.2`, `v1.3.0`, `v1.3.1`, `v1.4.0`, `v1.5.0`, `v1.6.0`, `v1.7.0` |
@@ -85,6 +85,7 @@ phpcs.xml.dist, composer.json, .editorconfig   coding-standards tooling, not shi
 | Surface | File | Status |
 |---|---|---|
 | `[events_list]` | [includes/events/shortcode-list.php](../includes/events/shortcode-list.php) | Shipped 1.0.0 |
+| `[events_list view="modern"]` | [shortcode-modern.php](../includes/events/shortcode-modern.php), [calendar.php](../includes/events/calendar.php), [event-time.php](../includes/events/event-time.php), `assets/css/style-events-modern.css`, `assets/js/events-modern.js` | Built 1.8.0. Tabs, search, year filter, cards and timeline, Add to calendar and `/?metcpt_ics=ID`, Event JSON-LD. CSS and JS load only for this view. Tests: `php tests/event-time-test.php` |
 | `[tenders_list]` | [includes/tenders/shortcode-list.php](../includes/tenders/shortcode-list.php) | Shipped 1.0.0, `template=` attribute added 1.0.4 |
 | `[tenders_preview]` | [includes/tenders/shortcode-preview.php](../includes/tenders/shortcode-preview.php) | Redesigned 1.1.0 |
 | Tenders template B | [includes/tenders/shortcode-template-b.php](../includes/tenders/shortcode-template-b.php) | Shipped 1.0.4 |

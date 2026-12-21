@@ -122,7 +122,9 @@ function metcpt_render_docs_tab() {
 
 [events_list filter="past" order="DESC"]
 
-[events_list posts_per_page="5" show_excerpt="no"]</pre>
+[events_list posts_per_page="5" show_excerpt="no"]
+
+[events_list view="modern" order="DESC"]</pre>
                         <button class="mcpt-docs-copy-btn" data-copy='[events_list filter="upcoming"]'>Copy</button>
                     </div>
 

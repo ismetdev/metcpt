@@ -1,0 +1,586 @@
+/**
+ * MetCPT: modern events list, [events_list view="modern"]
+ *
+ * Loaded only on pages that use view="modern". Colours, fonts, spacing and the
+ * container width come from the active theme (theme.json presets, which the
+ * met-hello-elementor-child theme sets), with fallbacks that match its values.
+ */
+
+.mev-wrap {
+    --mev-ink:         var(--wp--preset--color--text, #0F1419);
+    --mev-ink-soft:    var(--wp--preset--color--text-secondary, #5A6168);
+    --mev-muted:       var(--wp--preset--color--text-muted, #646B72);
+    --mev-surface:     var(--wp--preset--color--surface, #F7F3EC);
+    --mev-raised:      var(--wp--preset--color--surface-raised, #FFFFFF);
+    --mev-brand:       var(--wp--preset--color--surface-dark, #0E3B40);
+    --mev-on-brand:    var(--wp--preset--color--text-on-dark, #FFFFFF);
+    --mev-accent-text: var(--wp--preset--color--accent-text, #85621E);
+    --mev-line:        var(--wp--custom--border--hairline, rgba(15, 20, 25, 0.1));
+    --mev-line-strong: var(--wp--custom--border--hairline-strong, rgba(15, 20, 25, 0.18));
+    --mev-radius:      var(--wp--custom--radius--default, 10px);
+    --mev-radius-lg:   var(--wp--custom--radius--lg, 16px);
+    --mev-font:        var(--wp--preset--font-family--sans, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+    --mev-font-serif:  var(--wp--preset--font-family--serif, Georgia, serif);
+
+    box-sizing: border-box;
+    width: 100%;
+    /* Same container as the theme's .met-container, so the list lines up with the hero text. */
+    max-width: var(--wp--style--global--wide-size, 1280px);
+    margin-inline: auto;
+    padding-inline: var(--mev-gutter, var(--wp--custom--gutter, clamp(20px, 4vw, 40px)));
+    font-family: var(--mev-font);
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--mev-ink);
+}
+
+.mev-wrap *,
+.mev-wrap *::before,
+.mev-wrap *::after {
+    box-sizing: border-box;
+}
+
+.mev-wrap [hidden] {
+    display: none !important;
+}
+
+.mev-wrap p,
+.mev-wrap h3 {
+    margin: 0;
+    padding: 0;
+}
+
+/* ── Focus ─────────────────────────────────────────────────────────────────── */
+
+.mev-wrap button:focus-visible,
+.mev-wrap input:focus-visible,
+.mev-wrap select:focus-visible,
+.mev-wrap summary:focus-visible,
+.mev-wrap a:focus-visible {
+    outline: 2px solid var(--mev-brand);
+    outline-offset: 2px;
+}
+
+/* The card link is stretched over the whole card, so draw its focus ring on the card. */
+.mev-wrap .mev-link:focus-visible {
+    outline: none;
+}
+
+.mev-wrap .mev-link:focus-visible::after {
+    outline: 2px solid var(--mev-brand);
+    outline-offset: 2px;
+    border-radius: var(--mev-radius);
+}
+
+/* ── Toolbar ───────────────────────────────────────────────────────────────── */
+
+.mev-toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.mev-wrap .mev-search {
+    flex: 1 1 220px;
+    width: auto;
+    min-width: 200px;
+    height: 40px;
+    margin: 0;
+    padding: 0 14px;
+    border: 1px solid var(--mev-line-strong);
+    border-radius: 8px;
+    background: var(--mev-raised);
+    color: var(--mev-ink);
+    font: inherit;
+    font-size: 14px;
+}
+
+.mev-search::placeholder {
+    color: var(--mev-muted);
+    opacity: 1;
+}
+
+.mev-tabs {
+    display: flex;
+    gap: 4px;
+    padding: 3px;
+    border-radius: 8px;
+    background: var(--mev-surface);
+}
+
+.mev-tab {
+    margin: 0;
+    padding: 6px 16px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--mev-ink-soft);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+    cursor: pointer;
+    transition: background-color 0.15s, color 0.15s;
+}
+
+.mev-tab:hover {
+    color: var(--mev-ink);
+}
+
+.mev-tab.is-active {
+    border-color: var(--mev-line-strong);
+    background: var(--mev-raised);
+    color: var(--mev-ink);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.mev-wrap .mev-year {
+    flex: 0 0 auto;
+    width: auto;
+    max-width: 100%;
+    height: 40px;
+    margin: 0;
+    padding: 0 12px;
+    border: 1px solid var(--mev-line-strong);
+    border-radius: 8px;
+    background: var(--mev-raised);
+    color: var(--mev-ink);
+    font: inherit;
+    font-size: 14px;
+}
+
+.mev-count {
+    margin-left: auto;
+    color: var(--mev-muted);
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+/* ── Group headings, shown only on the All tab ─────────────────────────────── */
+
+.mev-group-title {
+    display: none;
+    margin: 8px 0 16px;
+    color: var(--mev-accent-text);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.mev-wrap[data-tab="all"] .mev-group-title {
+    display: block;
+}
+
+.mev-group + .mev-group {
+    margin-top: 32px;
+}
+
+/* ── Empty states ──────────────────────────────────────────────────────────── */
+
+.mev-empty,
+.mev-noresults {
+    padding: 40px 20px;
+    border: 1px dashed var(--mev-line-strong);
+    border-radius: var(--mev-radius-lg);
+    background: var(--mev-surface);
+    color: var(--mev-ink-soft);
+    text-align: center;
+}
+
+.mev-empty p {
+    margin-bottom: 16px;
+    font-size: 16px;
+    color: var(--mev-ink);
+}
+
+.mev-noresults {
+    border-style: solid;
+}
+
+/* ── Buttons ───────────────────────────────────────────────────────────────── */
+
+.mev-wrap .mev-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    margin: 0;
+    padding: 6px 14px;
+    border: 1px solid var(--mev-brand);
+    border-radius: 8px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.3;
+    text-decoration: none;
+    cursor: pointer;
+    list-style: none;
+    transition: background-color 0.15s, color 0.15s;
+}
+
+.mev-wrap .mev-btn-solid {
+    background: var(--mev-brand);
+    color: var(--mev-on-brand);
+}
+
+.mev-wrap .mev-btn-solid:hover {
+    background: var(--wp--preset--color--surface-deepest, #082226);
+    color: var(--mev-on-brand);
+}
+
+.mev-wrap .mev-btn-ghost {
+    background: var(--mev-raised);
+    color: var(--mev-brand);
+}
+
+.mev-wrap .mev-btn-ghost:hover {
+    background: var(--mev-surface);
+}
+
+.mev-wrap summary.mev-btn::-webkit-details-marker {
+    display: none;
+}
+
+.mev-wrap summary.mev-btn::marker {
+    content: "";
+}
+
+.mev-wrap summary.mev-btn::after {
+    content: "";
+    width: 6px;
+    height: 6px;
+    margin: -3px 0 0 8px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg);
+}
+
+.mev-actions {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 16px;
+}
+
+.mev-cal {
+    position: relative;
+}
+
+.mev-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    z-index: 5;
+    min-width: 190px;
+    padding: 6px;
+    border: 1px solid var(--mev-line-strong);
+    border-radius: var(--mev-radius);
+    background: var(--mev-raised);
+    box-shadow: 0 8px 24px rgba(15, 20, 25, 0.14);
+}
+
+.mev-menu a {
+    display: block;
+    padding: 9px 12px;
+    border-radius: 6px;
+    color: var(--mev-ink);
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.mev-menu a:hover {
+    background: var(--mev-surface);
+}
+
+.mev-menu a:focus-visible {
+    outline-offset: -2px;
+}
+
+/* ── Shared item parts ─────────────────────────────────────────────────────── */
+
+.mev-item {
+    position: relative;
+}
+
+/* One link per event, stretched over the whole item. The buttons sit above it. */
+.mev-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.mev-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+.mev-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.mev-title {
+    color: var(--mev-ink);
+    font-family: var(--mev-font);
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.mev-when {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 10px;
+    margin-bottom: 4px;
+    color: var(--mev-accent-text);
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+.mev-time {
+    color: var(--mev-ink-soft);
+    font-weight: 500;
+}
+
+.mev-venue {
+    margin-top: 6px;
+    color: var(--mev-ink-soft);
+    font-size: 13.5px;
+}
+
+.mev-excerpt {
+    margin-top: 8px;
+    color: var(--mev-ink-soft);
+    font-size: 14px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.mev-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ── Upcoming cards ────────────────────────────────────────────────────────── */
+
+.mev-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.mev-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--mev-line);
+    border-radius: var(--mev-radius-lg);
+    background: var(--mev-raised);
+    transition: box-shadow 0.2s, border-color 0.2s;
+}
+
+.mev-card:hover {
+    border-color: var(--mev-line-strong);
+    box-shadow: 0 6px 20px rgba(15, 20, 25, 0.08);
+}
+
+.mev-media {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: var(--mev-radius-lg) var(--mev-radius-lg) 0 0;
+    background: var(--mev-surface);
+}
+
+.mev-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 18px 18px 18px;
+}
+
+.mev-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.mev-head-text {
+    min-width: 0;
+}
+
+.mev-badge {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    padding: 6px 0;
+    border-radius: var(--mev-radius);
+    background: var(--mev-surface);
+    line-height: 1;
+}
+
+.mev-badge-m {
+    color: var(--mev-accent-text);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.mev-badge-d {
+    margin-top: 4px;
+    color: var(--mev-ink);
+    font-size: 22px;
+    font-weight: 600;
+}
+
+/* ── Past timeline ─────────────────────────────────────────────────────────── */
+
+.mev-month + .mev-month {
+    margin-top: 8px;
+}
+
+.mev-month-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 16px 0 4px;
+}
+
+.mev-month-label {
+    color: var(--mev-accent-text);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.mev-month-line {
+    flex: 1;
+    height: 1px;
+    background: var(--mev-line-strong);
+}
+
+.mev-row {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 18px;
+    padding: 14px 8px;
+    border-bottom: 1px solid var(--mev-line);
+    border-radius: var(--mev-radius);
+    transition: background-color 0.15s;
+}
+
+.mev-row:hover {
+    background: var(--mev-surface);
+}
+
+.mev-row-date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1;
+}
+
+.mev-row-dow {
+    color: var(--mev-muted);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.mev-row-day {
+    margin-top: 4px;
+    color: var(--mev-ink);
+    font-size: 26px;
+    font-weight: 600;
+}
+
+.mev-row-body .mev-excerpt {
+    -webkit-line-clamp: 2;
+}
+
+.mev-row-thumb {
+    width: 120px;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: var(--mev-radius);
+    background: var(--mev-surface);
+}
+
+/* ── Responsive ────────────────────────────────────────────────────────────── */
+
+@media (max-width: 1023px) {
+    .mev-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 599px) {
+    .mev-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .mev-wrap .mev-search {
+        flex-basis: auto;
+    }
+
+    .mev-wrap .mev-year {
+        width: 100%;
+    }
+
+    .mev-tabs .mev-tab {
+        flex: 1;
+    }
+
+    .mev-count {
+        margin-left: 0;
+    }
+
+    .mev-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .mev-row {
+        grid-template-columns: 44px minmax(0, 1fr);
+        gap: 12px;
+        padding: 12px 4px;
+    }
+
+    .mev-row-day {
+        font-size: 22px;
+    }
+
+    .mev-row-thumb {
+        display: none;
+    }
+
+    .mev-row-body .mev-excerpt {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mev-wrap * {
+        transition: none !important;
+    }
+}
