@@ -16,6 +16,7 @@ function metcpt_tenders_list_shortcode( $atts ) {
             'headline_italic' => '',
             'view_all_text'   => '',
             'template'        => '',
+            'default_tab'     => 'all',
         ),
         $atts,
         'tenders_list'
@@ -35,6 +36,12 @@ function metcpt_tenders_list_shortcode( $atts ) {
     // ── Template A — table layout ─────────────────────────────────────────────
     $today  = date( 'Y-m-d' );
     $filter = sanitize_text_field( $atts['filter'] );
+
+    // Starting tab for the client-side tabs. Unknown values fall back to 'all'.
+    $default_tab = strtolower( sanitize_text_field( $atts['default_tab'] ) );
+    if ( ! in_array( $default_tab, array( 'all', 'open', 'soon', 'closed' ), true ) ) {
+        $default_tab = 'all';
+    }
 
     $meta_query = array(
         'relation' => 'AND',
@@ -129,10 +136,10 @@ function metcpt_tenders_list_shortcode( $atts ) {
                    placeholder="Search by title, ref or issuer..."
                    aria-label="Search tenders" />
             <div class="tdl-tabs" role="tablist">
-                <button class="tdl-tab active" data-filter="all"    role="tab">All</button>
-                <button class="tdl-tab"        data-filter="open"   role="tab">Open</button>
-                <button class="tdl-tab"        data-filter="soon"   role="tab">Closing Soon</button>
-                <button class="tdl-tab"        data-filter="closed" role="tab">Closed</button>
+                <button class="tdl-tab<?php echo $default_tab === 'all' ? ' active' : ''; ?>"    data-filter="all"    role="tab">All</button>
+                <button class="tdl-tab<?php echo $default_tab === 'open' ? ' active' : ''; ?>"   data-filter="open"   role="tab">Open</button>
+                <button class="tdl-tab<?php echo $default_tab === 'soon' ? ' active' : ''; ?>"   data-filter="soon"   role="tab">Closing Soon</button>
+                <button class="tdl-tab<?php echo $default_tab === 'closed' ? ' active' : ''; ?>" data-filter="closed" role="tab">Closed</button>
             </div>
             <span class="tdl-count"></span>
         </div>
@@ -225,7 +232,7 @@ function metcpt_tenders_list_shortcode( $atts ) {
         var rows   = wrap.querySelectorAll('.tdl-tbody tr[data-status]');
         var count  = wrap.querySelector('.tdl-count');
         var footer = wrap.querySelector('.tdl-result-count');
-        var currentFilter = 'all';
+        var currentFilter = '<?php echo esc_js( $default_tab ); ?>';
         var currentSearch = '';
 
         function updateCount(n) {

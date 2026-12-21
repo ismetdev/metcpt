@@ -4,7 +4,7 @@ Tags: corporate, events, careers, tenders, listings
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.7.0
+Stable tag: 1.7.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -41,6 +41,10 @@ Yes, but it works best with themes that support modern WordPress templating.
 Yes. Developers can override or customize templates as needed.
 
 == Changelog ==
+
+= 1.7.1 =
+
+* New: `default_tab` attribute for `[tenders_list]` template A. Values: `all` (default), `open`, `soon`, `closed`. Example: `[tenders_list template="a" default_tab="open"]` starts on the Open tab while visitors can still click All or Closed. Invalid values fall back to `all`. Pages without the attribute are unchanged.
 
 = 1.7.0 =
 
@@ -118,6 +122,10 @@ Yes. Developers can override or customize templates as needed.
 * Polished archive pages for Events, Tenders, and Careers
 
 == Upgrade Notice ==
+
+= 1.7.1 =
+
+Adds an optional default_tab attribute to [tenders_list]. No action required, existing pages look the same.
 
 = 1.7.0 =
 
