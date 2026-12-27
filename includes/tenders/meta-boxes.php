@@ -35,21 +35,21 @@ function metcpt_tender_meta_box_html( $post ) {
     $tender_contact_name      = get_post_meta( $post->ID, 'tender_contact_name',      true );
     $tender_contact_email     = get_post_meta( $post->ID, 'tender_contact_email',     true );
     $tender_contact_phone     = get_post_meta( $post->ID, 'tender_contact_phone',     true );
+    $tender_briefing_date       = get_post_meta( $post->ID, 'tender_briefing_date',       true );
+    $tender_briefing_time       = get_post_meta( $post->ID, 'tender_briefing_time',       true );
+    $tender_briefing_place      = get_post_meta( $post->ID, 'tender_briefing_place',      true );
+    $tender_briefing_attendance = get_post_meta( $post->ID, 'tender_briefing_attendance', true );
 
     // ── Live status badge ─────────────────────────────────────────────────────
     $status_html = '';
-    if ( ! empty( $tender_close_date ) ) {
-        $today      = new DateTime( 'today' );
-        $close_date = date_create( $tender_close_date );
-        $threshold = (int) get_option( 'metcpt_closing_soon_days', 7 );
-        if ( $close_date ) {
-            if ( $close_date < $today ) {
-                $status_html = '<span class="mcpt-admin-badge mcpt-badge-past">Closed</span>';
-            } elseif ( (int) $today->diff( $close_date )->days <= $threshold ) {
-                $status_html = '<span class="mcpt-admin-badge mcpt-badge-today">Closing Soon</span>';
-            } else {
-                $status_html = '<span class="mcpt-admin-badge mcpt-badge-upcoming">Open</span>';
-            }
+    if ( ! empty( $tender_close_date ) && metcpt_listing_close_datetime( $tender_close_date ) ) {
+        $badge_status = metcpt_get_tender_status( $tender_close_date, $tender_close_time );
+        if ( 'closed' === $badge_status ) {
+            $status_html = '<span class="mcpt-admin-badge mcpt-badge-past">Closed</span>';
+        } elseif ( 'soon' === $badge_status ) {
+            $status_html = '<span class="mcpt-admin-badge mcpt-badge-today">Closing Soon</span>';
+        } else {
+            $status_html = '<span class="mcpt-admin-badge mcpt-badge-upcoming">Open</span>';
         }
     }
 
@@ -138,6 +138,48 @@ function metcpt_tender_meta_box_html( $post ) {
             <input type="text" id="metcpt_tender_validity" name="metcpt_tender_validity"
                    value="<?php echo esc_attr( $tender_validity ); ?>"
                    placeholder="e.g. 90 days" />
+        </div>
+
+        <div class="mcpt-meta-section-title">Briefing (optional)</div>
+
+        <div class="mcpt-meta-row">
+            <label for="metcpt_tender_briefing_date">
+                Briefing Date
+                <span class="mcpt-hint">If the date is empty, the briefing is not shown on the page.</span>
+            </label>
+            <input type="date" id="metcpt_tender_briefing_date" name="metcpt_tender_briefing_date"
+                   value="<?php echo esc_attr( $tender_briefing_date ); ?>" />
+        </div>
+
+        <div class="mcpt-meta-row">
+            <label for="metcpt_tender_briefing_time">
+                Briefing Time
+                <span class="mcpt-hint">e.g. 10.00 AM</span>
+            </label>
+            <input type="text" id="metcpt_tender_briefing_time" name="metcpt_tender_briefing_time"
+                   value="<?php echo esc_attr( $tender_briefing_time ); ?>"
+                   placeholder="e.g. 10.00 AM" />
+        </div>
+
+        <div class="mcpt-meta-row">
+            <label for="metcpt_tender_briefing_place">
+                Briefing Place
+                <span class="mcpt-hint">e.g. Meeting Room, Block B</span>
+            </label>
+            <input type="text" id="metcpt_tender_briefing_place" name="metcpt_tender_briefing_place"
+                   value="<?php echo esc_attr( $tender_briefing_place ); ?>"
+                   placeholder="e.g. Meeting Room, Block B" />
+        </div>
+
+        <div class="mcpt-meta-row">
+            <label for="metcpt_tender_briefing_attendance">
+                Briefing Attendance
+            </label>
+            <select id="metcpt_tender_briefing_attendance" name="metcpt_tender_briefing_attendance">
+                <option value="" <?php selected( $tender_briefing_attendance, '' ); ?>>Not stated</option>
+                <option value="compulsory" <?php selected( $tender_briefing_attendance, 'compulsory' ); ?>>Compulsory</option>
+                <option value="not_compulsory" <?php selected( $tender_briefing_attendance, 'not_compulsory' ); ?>>Not compulsory</option>
+            </select>
         </div>
 
         <div class="mcpt-meta-section-title">Section 3 — Document &amp; Fee</div>
@@ -270,6 +312,44 @@ function metcpt_save_tender_meta( $post_id ) {
             'tender_submission_address',
             sanitize_textarea_field( wp_unslash( $_POST['metcpt_tender_submission_address'] ) )
         );
+    }
+
+    // Briefing fields. All optional, none of them blocks saving. An empty or
+    // invalid value removes the key, so a tender without a briefing has no rows.
+    if ( isset( $_POST['metcpt_tender_briefing_date'] ) ) {
+        $briefing_date = sanitize_text_field( wp_unslash( $_POST['metcpt_tender_briefing_date'] ) );
+        $valid_date    = false;
+        if ( preg_match( '/^(\d{4})-(\d{2})-(\d{2})$/', $briefing_date, $bd ) ) {
+            $valid_date = checkdate( (int) $bd[2], (int) $bd[3], (int) $bd[1] );
+        }
+        if ( $valid_date ) {
+            update_post_meta( $post_id, 'tender_briefing_date', $briefing_date );
+        } else {
+            delete_post_meta( $post_id, 'tender_briefing_date' );
+        }
+    }
+
+    foreach ( array(
+        'metcpt_tender_briefing_time'  => 'tender_briefing_time',
+        'metcpt_tender_briefing_place' => 'tender_briefing_place',
+    ) as $post_key => $meta_key ) {
+        if ( isset( $_POST[ $post_key ] ) ) {
+            $value = sanitize_text_field( wp_unslash( $_POST[ $post_key ] ) );
+            if ( '' !== $value ) {
+                update_post_meta( $post_id, $meta_key, $value );
+            } else {
+                delete_post_meta( $post_id, $meta_key );
+            }
+        }
+    }
+
+    if ( isset( $_POST['metcpt_tender_briefing_attendance'] ) ) {
+        $attendance = sanitize_text_field( wp_unslash( $_POST['metcpt_tender_briefing_attendance'] ) );
+        if ( in_array( $attendance, array( 'compulsory', 'not_compulsory' ), true ) ) {
+            update_post_meta( $post_id, 'tender_briefing_attendance', $attendance );
+        } else {
+            delete_post_meta( $post_id, 'tender_briefing_attendance' );
+        }
     }
 
     // URL field

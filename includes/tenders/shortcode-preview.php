@@ -26,7 +26,7 @@ function metcpt_tenders_preview_shortcode( $atts ) {
     }
 
     // ── Template A — always uses metcpt_tender CPT ───────────────────────────────
-    $today = date( 'Y-m-d' );
+    $today = wp_date( 'Y-m-d' );
 
     $query_args = array(
         'post_type'      => 'metcpt_tender',
@@ -59,7 +59,7 @@ function metcpt_tenders_preview_shortcode( $atts ) {
                 $post_id    = get_the_ID();
                 $close_date = get_post_meta( $post_id, 'tender_close_date', true );
                 $ref        = get_post_meta( $post_id, 'tender_ref',        true );
-                $status     = metcpt_get_tender_status( $close_date );
+                $status     = metcpt_get_tender_status( $close_date, get_post_meta( $post_id, 'tender_close_time', true ) );
                 $close_fmt  = metcpt_format_tender_date( $close_date );
                 ?>
                 <a href="<?php echo esc_url( get_permalink() ); ?>" class="tdp-row">

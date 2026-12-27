@@ -246,8 +246,15 @@ function metcpt_render_docs_tab() {
 
 [tenders_list filter="closed" order="DESC"]
 
-[tenders_list posts_per_page="10"]</pre>
+[tenders_list posts_per_page="10"]
+
+[tenders_list view="modern"]</pre>
                         <button class="mcpt-docs-copy-btn" data-copy="[tenders_list]">Copy</button>
+                    </div>
+
+                    <div class="mcpt-docs-callout mcpt-docs-callout-tip">
+                        <span class="mcpt-docs-callout-icon">ℹ</span>
+                        <div><strong>Modern view (1.9.0).</strong> Add <code>view="modern"</code> for Open and Closed tabs, search, a table on wide screens and cards on small screens. <code>band="no"</code> removes the cream band behind the list. Turn on the modern single page and set the General Terms and Conditions URL in Settings &rarr; Tenders. Tender briefing details (date, time, place, attendance) are optional; if the date is empty, the briefing is not shown. Status follows the site time zone and the closing time.</div>
                     </div>
 
                     <div class="mcpt-docs-table-wrap">
@@ -444,8 +451,15 @@ function metcpt_render_docs_tab() {
 
 [careers_list company="daya-bersih"]
 
-[careers_list department="ICT" type="Full Time"]</pre>
+[careers_list department="ICT" type="Full Time"]
+
+[careers_list view="modern"]</pre>
                         <button class="mcpt-docs-copy-btn" data-copy='[careers_list filter="open"]'>Copy</button>
+                    </div>
+
+                    <div class="mcpt-docs-callout mcpt-docs-callout-tip">
+                        <span class="mcpt-docs-callout-icon">ℹ</span>
+                        <div><strong>Modern view (1.9.0).</strong> Add <code>view="modern"</code> for Open and Closed tabs, search, a table on wide screens and cards on small screens. <code>band="no"</code> removes the cream band behind the list. Turn on the modern single page, and set the JobStreet URL and recruitment email, in Settings &rarr; Careers.</div>
                     </div>
 
                     <div class="mcpt-docs-callout mcpt-docs-callout-warning">

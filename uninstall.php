@@ -48,6 +48,8 @@ $meta_keys = array(
     'tender_submission_method', 'tender_submission_address',
     'tender_document_url', 'tender_contact_name', 'tender_contact_email',
     'tender_contact_phone', 'metcpt_closing_notified',
+    'tender_briefing_date', 'tender_briefing_time', 'tender_briefing_place',
+    'tender_briefing_attendance',
     'career_company_id', 'career_department', 'career_location',
     'career_type', 'career_close_date', 'career_salary', 'career_apply_url',
     'career_contact_name', 'career_contact_email', 'career_contact_phone',
@@ -80,8 +82,11 @@ $options = array(
     'metcpt_tenders_template', 'metcpt_tenders_b_label',
     'metcpt_tenders_b_headline', 'metcpt_tenders_b_headline_italic',
     'metcpt_tenders_b_all_text', 'metcpt_tenders_b_view_all_text',
+    'metcpt_tender_terms_url', 'metcpt_tender_single_design',
     // Careers
     'metcpt_career_departments', 'metcpt_careers_page_url',
+    'metcpt_careers_jobstreet_url', 'metcpt_careers_apply_email',
+    'metcpt_career_single_design',
     // Posts / News grid
     'metcpt_news_label', 'metcpt_news_headline',
     'metcpt_news_headline_italic', 'metcpt_news_view_all_text',

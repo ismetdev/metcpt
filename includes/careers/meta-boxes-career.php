@@ -59,17 +59,14 @@ function metcpt_career_meta_box_html( $post ) {
 
     // ── Live status badge ─────────────────────────────────────────────────────
     $status_html = '';
-    if ( ! empty( $close_date ) ) {
-        $today      = new DateTime( 'today' );
-        $close_obj  = date_create( $close_date );
-        if ( $close_obj ) {
-            if ( $close_obj < $today ) {
-                $status_html = '<span class="mcpt-admin-badge mcpt-badge-past">Closed</span>';
-            } elseif ( (int) $today->diff( $close_obj )->days <= 7 ) {
-                $status_html = '<span class="mcpt-admin-badge mcpt-badge-today">Closing Soon</span>';
-            } else {
-                $status_html = '<span class="mcpt-admin-badge mcpt-badge-upcoming">Open</span>';
-            }
+    if ( ! empty( $close_date ) && metcpt_listing_close_datetime( $close_date ) ) {
+        $badge_status = metcpt_get_career_status( $close_date );
+        if ( 'closed' === $badge_status ) {
+            $status_html = '<span class="mcpt-admin-badge mcpt-badge-past">Closed</span>';
+        } elseif ( 'soon' === $badge_status ) {
+            $status_html = '<span class="mcpt-admin-badge mcpt-badge-today">Closing Soon</span>';
+        } else {
+            $status_html = '<span class="mcpt-admin-badge mcpt-badge-upcoming">Open</span>';
         }
     }
     ?>

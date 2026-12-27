@@ -62,7 +62,7 @@ if ( ! function_exists( 'metcpt_render_career_archive' ) ) {
 
             <div class="mcpt-cr-archive-grid">
                 <?php
-                $today     = date( 'Y-m-d' );
+                $today     = wp_date( 'Y-m-d' );
                 $threshold = (int) get_option( 'metcpt_closing_soon_days', 7 );
 
                 $query = new WP_Query( array(
@@ -107,16 +107,11 @@ if ( ! function_exists( 'metcpt_render_career_archive' ) ) {
                             $date_obj  = date_create( $close_date );
                             if ( $date_obj ) {
                                 $close_fmt = $date_obj->format( 'd M Y' );
-                                $today_obj = new DateTime( 'today' );
-                                $is_past   = $date_obj < $today_obj;
-                                $days_left = (int) $today_obj->diff( $date_obj )->days;
-
-                                if ( $is_past ) {
-                                    $status       = 'closed';
+                                $status = metcpt_get_career_status( $close_date );
+                                if ( 'closed' === $status ) {
                                     $status_label = 'Closed';
                                     $date_prefix  = 'Closed';
-                                } elseif ( $days_left <= $threshold ) {
-                                    $status       = 'soon';
+                                } elseif ( 'soon' === $status ) {
                                     $status_label = 'Closing Soon';
                                 }
                             }

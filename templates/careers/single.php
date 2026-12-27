@@ -39,6 +39,12 @@ if ( ! function_exists( 'metcpt_render_career_single' ) ) {
             return;
         }
 
+        // Modern design (Settings > Careers). Classic is the default.
+        if ( function_exists( 'metcpt_mx_single_is_modern' ) && metcpt_mx_single_is_modern( 'career' ) ) {
+            metcpt_mx_render_single( 'career' );
+            return;
+        }
+
         global $post;
         $post_id = $post->ID;
 

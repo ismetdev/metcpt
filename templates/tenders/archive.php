@@ -90,7 +90,7 @@ if ( ! function_exists( 'metcpt_render_tender_archive' ) ) {
 
                         if ( empty( $close_date ) ) continue;
 
-                        $status    = metcpt_get_tender_status( $close_date );
+                        $status    = metcpt_get_tender_status( $close_date, get_post_meta( $post_id, 'tender_close_time', true ) );
                         $close_fmt = metcpt_format_tender_date( $close_date );
 
                         $status_label = 'Open';

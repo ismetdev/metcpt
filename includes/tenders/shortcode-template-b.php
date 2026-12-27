@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 if ( ! function_exists( 'metcpt_tenders_render_template_b_list' ) ) {
     function metcpt_tenders_render_template_b_list( $atts ) {
 
-        $today  = date( 'Y-m-d' );
+        $today  = wp_date( 'Y-m-d' );
         $filter = sanitize_text_field( $atts['filter'] );
 
         // ── Meta query ────────────────────────────────────────────────────────
@@ -81,7 +81,7 @@ if ( ! function_exists( 'metcpt_tenders_render_template_b_list' ) ) {
                     'doc_url'   => get_post_meta( $post_id, 'tender_document_url', true ),
                     'close_date'=> $close_date,
                     'close_fmt' => metcpt_format_tender_date( $close_date ),
-                    'status'    => metcpt_get_tender_status( $close_date ),
+                    'status'    => metcpt_get_tender_status( $close_date, get_post_meta( $post_id, 'tender_close_time', true ) ),
                 );
             endwhile;
             wp_reset_postdata();
@@ -232,7 +232,7 @@ if ( ! function_exists( 'metcpt_tenders_render_template_b_list' ) ) {
 if ( ! function_exists( 'metcpt_tenders_render_template_b_preview' ) ) {
     function metcpt_tenders_render_template_b_preview( $atts ) {
 
-        $today = date( 'Y-m-d' );
+        $today = wp_date( 'Y-m-d' );
 
         // ── Always query metcpt_tender CPT ───────────────────────────────────────
         $query_args = array(
@@ -312,7 +312,7 @@ if ( ! function_exists( 'metcpt_tenders_render_template_b_preview' ) ) {
                             $post_id    = get_the_ID();
                             $close_date = get_post_meta( $post_id, 'tender_close_date', true );
                             $ref        = get_post_meta( $post_id, 'tender_ref',        true );
-                            $status     = metcpt_get_tender_status( $close_date );
+                            $status     = metcpt_get_tender_status( $close_date, get_post_meta( $post_id, 'tender_close_time', true ) );
                             $close_fmt  = metcpt_format_tender_date( $close_date );
                             ?>
                             <div class="mcpt-tb-row">

@@ -17,10 +17,18 @@ function metcpt_tenders_list_shortcode( $atts ) {
             'view_all_text'   => '',
             'template'        => '',
             'default_tab'     => 'all',
+            'view'            => 'classic',
+            'band'            => 'yes',
         ),
         $atts,
         'tenders_list'
     );
+
+    // view="modern" is the new table and card list. It ignores template="a|b".
+    // Anything else keeps the layouts below, unchanged.
+    if ( 'modern' === metcpt_mx_view( $atts['view'] ) ) {
+        return metcpt_tenders_render_modern( $atts );
+    }
 
     // ── Route to correct template ─────────────────────────────────────────────
     // An explicit template="a"|"b" on the shortcode overrides the global
@@ -34,7 +42,7 @@ function metcpt_tenders_list_shortcode( $atts ) {
     }
 
     // ── Template A — table layout ─────────────────────────────────────────────
-    $today  = date( 'Y-m-d' );
+    $today  = wp_date( 'Y-m-d' );
     $filter = sanitize_text_field( $atts['filter'] );
 
     // Starting tab for the client-side tabs. Unknown values fall back to 'all'.
@@ -117,7 +125,7 @@ function metcpt_tenders_list_shortcode( $atts ) {
                 'doc_url'   => get_post_meta( $post_id, 'tender_document_url', true ),
                 'close_date'=> $close_date,
                 'close_fmt' => metcpt_format_tender_date( $close_date ),
-                'status'    => metcpt_get_tender_status( $close_date ),
+                'status'    => metcpt_get_tender_status( $close_date, get_post_meta( $post_id, 'tender_close_time', true ) ),
             );
         endwhile;
         wp_reset_postdata();

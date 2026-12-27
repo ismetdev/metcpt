@@ -3,27 +3,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-// ── Helper: career status from close date ─────────────────────────────────────
-if ( ! function_exists( 'metcpt_get_career_status' ) ) {
-    function metcpt_get_career_status( $close_date_str ) {
-        if ( empty( $close_date_str ) ) {
-            return 'open';
-        }
-        $today      = new DateTime( 'today' );
-        $close_date = date_create( $close_date_str );
-        if ( ! $close_date ) {
-            return 'open';
-        }
-        if ( $close_date < $today ) {
-            return 'closed';
-        }
-        $diff = (int) $today->diff( $close_date )->days;
-        if ( $diff <= 7 ) {
-            return 'soon';
-        }
-        return 'open';
-    }
-}
+// metcpt_get_career_status() lives in includes/core/listing-status.php since 1.9.0.
 
 // ── Helper: format career close date ─────────────────────────────────────────
 if ( ! function_exists( 'metcpt_format_career_date' ) ) {
@@ -49,12 +29,20 @@ function metcpt_careers_list_shortcode( $atts ) {
             'type'           => '',      // Full Time | Part Time | Contract | Internship
             'posts_per_page' => -1,
             'order'          => 'ASC',
+            'view'           => 'classic',
+            'band'           => 'yes',
         ),
         $atts,
         'careers_list'
     );
 
-    $today  = date( 'Y-m-d' );
+    // view="modern" is the new table and card list. Anything else keeps the
+    // classic list below, unchanged.
+    if ( 'modern' === metcpt_mx_view( $atts['view'] ) ) {
+        return metcpt_careers_render_modern( $atts );
+    }
+
+    $today  = wp_date( 'Y-m-d' );
     $filter = sanitize_text_field( $atts['filter'] );
 
     // ── Build meta query ──────────────────────────────────────────────────────

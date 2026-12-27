@@ -16,7 +16,7 @@ function metcpt_careers_preview_shortcode( $atts ) {
         'careers_preview'
     );
 
-    $today = date( 'Y-m-d' );
+    $today = wp_date( 'Y-m-d' );
 
     // ── Base meta query — only open positions ─────────────────────────────────
     $meta_query = array(

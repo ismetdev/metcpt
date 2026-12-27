@@ -27,7 +27,7 @@ register_deactivation_hook( METCPT_FILE, 'metcpt_clear_cron' );
 
 // ── Main daily task ────────────────────────────────────────────────────────
 function metcpt_daily_tender_check() {
-    $today     = date( 'Y-m-d' );
+    $today     = wp_date( 'Y-m-d' );
     $threshold = (int) get_option( 'metcpt_closing_soon_days', 7 );
 
     // Query all published tenders
@@ -63,7 +63,7 @@ function metcpt_daily_tender_check() {
             continue;
         }
 
-        $today_obj  = new DateTime( 'today' );
+        $today_obj  = new DateTime( wp_date( 'Y-m-d' ) );
         $days_left  = (int) $today_obj->diff( $date_obj )->days;
         $is_past    = $date_obj < $today_obj;
 

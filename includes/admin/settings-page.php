@@ -42,9 +42,14 @@ function metcpt_register_settings() {
     register_setting( 'metcpt_tenders', 'metcpt_tenders_b_all_text',      array( 'sanitize_callback' => 'sanitize_text_field',  'default' => 'All tenders' ) );
     register_setting( 'metcpt_tenders', 'metcpt_tenders_b_view_all_text', array( 'sanitize_callback' => 'sanitize_text_field',  'default' => 'View all' ) );
 
+    register_setting( 'metcpt_tenders', 'metcpt_tender_terms_url',        array( 'sanitize_callback' => 'metcpt_sanitize_http_url', 'default' => '' ) );
+    register_setting( 'metcpt_tenders', 'metcpt_tender_single_design',    array( 'sanitize_callback' => 'metcpt_sanitize_single_design', 'default' => 'classic' ) );
     // ── Careers ───────────────────────────────────────────────────────────────
     register_setting( 'metcpt_careers', 'metcpt_career_departments', array( 'sanitize_callback' => 'sanitize_textarea_field', 'default' => "Finance\nHuman Resource\nICT\nOperations\nProcurement\nLegal\nMarketing\nAdministration" ) );
     register_setting( 'metcpt_careers', 'metcpt_careers_page_url',   array( 'sanitize_callback' => 'sanitize_text_field',     'default' => '/careers' ) );
+    register_setting( 'metcpt_careers', 'metcpt_careers_jobstreet_url', array( 'sanitize_callback' => 'metcpt_sanitize_http_url', 'default' => '' ) );
+    register_setting( 'metcpt_careers', 'metcpt_careers_apply_email',   array( 'sanitize_callback' => 'sanitize_email',           'default' => '' ) );
+    register_setting( 'metcpt_careers', 'metcpt_career_single_design',  array( 'sanitize_callback' => 'metcpt_sanitize_single_design', 'default' => 'classic' ) );
 
     // ── Posts Templates ───────────────────────────────────────────────────────
     register_setting( 'metcpt_posts', 'metcpt_news_label',         array( 'sanitize_callback' => 'sanitize_text_field',  'default' => 'Impact & Activities' ) );
@@ -74,6 +79,30 @@ function metcpt_sanitize_event_summary_position( $value ) {
     return in_array( $value, $allowed, true ) ? $value : 'top';
 }
 
+
+/**
+ * Sanitize an optional http or https URL. Anything else becomes an empty string.
+ *
+ * @param string $value Raw posted value.
+ * @return string
+ */
+function metcpt_sanitize_http_url( $value ) {
+    $value = trim( (string) $value );
+    if ( '' === $value ) {
+        return '';
+    }
+    return esc_url_raw( $value, array( 'http', 'https' ) );
+}
+
+/**
+ * Sanitize the single page design setting: classic or modern.
+ *
+ * @param string $value Raw posted value.
+ * @return string
+ */
+function metcpt_sanitize_single_design( $value ) {
+    return 'modern' === sanitize_text_field( (string) $value ) ? 'modern' : 'classic';
+}
 
 // ── Settings page HTML ────────────────────────────────────────────────────────
 function metcpt_settings_page_html() {

@@ -402,6 +402,30 @@ function metcpt_render_tenders_settings() {
         </div>
     </div>
 
+    <div class="metcpt-section-title">Modern design (1.9.0)</div>
+
+    <div class="metcpt-field-row">
+        <label class="metcpt-field-label" for="metcpt_tender_single_design">
+            Single Tender Page Design
+            <span class="metcpt-field-hint">Classic keeps the current page. Modern shows the new hero, summary and full tender text.</span>
+        </label>
+        <select id="metcpt_tender_single_design" name="metcpt_tender_single_design">
+            <option value="classic" <?php selected( get_option( 'metcpt_tender_single_design', 'classic' ), 'classic' ); ?>>Classic</option>
+            <option value="modern" <?php selected( get_option( 'metcpt_tender_single_design', 'classic' ), 'modern' ); ?>>Modern</option>
+        </select>
+    </div>
+
+    <div class="metcpt-field-row">
+        <label class="metcpt-field-label" for="metcpt_tender_terms_url">
+            General Terms and Conditions URL
+            <span class="metcpt-field-hint">Link to the PDF. Leave empty to hide the General Terms and Conditions block everywhere.</span>
+        </label>
+        <input type="url" id="metcpt_tender_terms_url"
+               name="metcpt_tender_terms_url"
+               value="<?php echo esc_attr( get_option( 'metcpt_tender_terms_url', '' ) ); ?>"
+               placeholder="https://example.com/general-terms.pdf" />
+    </div>
+
     <div class="metcpt-section-title">Tender Categories</div>
 
     <div class="metcpt-field-row">
@@ -658,6 +682,41 @@ function metcpt_render_careers_settings() {
                name="metcpt_careers_page_url"
                value="<?php echo esc_attr( $careers_url ); ?>"
                placeholder="e.g. /careers or https://yoursite.com/careers" />
+    </div>
+
+    <div class="metcpt-section-title">Modern design (1.9.0)</div>
+
+    <div class="metcpt-field-row">
+        <label class="metcpt-field-label" for="metcpt_career_single_design">
+            Single Career Page Design
+            <span class="metcpt-field-hint">Classic keeps the current page. Modern shows the new hero, summary and full job text.</span>
+        </label>
+        <select id="metcpt_career_single_design" name="metcpt_career_single_design">
+            <option value="classic" <?php selected( get_option( 'metcpt_career_single_design', 'classic' ), 'classic' ); ?>>Classic</option>
+            <option value="modern" <?php selected( get_option( 'metcpt_career_single_design', 'classic' ), 'modern' ); ?>>Modern</option>
+        </select>
+    </div>
+
+    <div class="metcpt-field-row">
+        <label class="metcpt-field-label" for="metcpt_careers_jobstreet_url">
+            JobStreet company page URL
+            <span class="metcpt-field-hint">Shown under the modern careers list. Leave empty to hide it.</span>
+        </label>
+        <input type="url" id="metcpt_careers_jobstreet_url"
+               name="metcpt_careers_jobstreet_url"
+               value="<?php echo esc_attr( get_option( 'metcpt_careers_jobstreet_url', '' ) ); ?>"
+               placeholder="https://my.jobstreet.com/companies/..." />
+    </div>
+
+    <div class="metcpt-field-row">
+        <label class="metcpt-field-label" for="metcpt_careers_apply_email">
+            Recruitment email
+            <span class="metcpt-field-hint">Shown under the modern careers list. Also used for the Apply by email button when a vacancy has no contact email.</span>
+        </label>
+        <input type="email" id="metcpt_careers_apply_email"
+               name="metcpt_careers_apply_email"
+               value="<?php echo esc_attr( get_option( 'metcpt_careers_apply_email', '' ) ); ?>"
+               placeholder="e.g. recruitment@example.com" />
     </div>
 
     <div class="metcpt-section-title">Department Options</div>

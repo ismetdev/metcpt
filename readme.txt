@@ -4,7 +4,7 @@ Tags: corporate, events, careers, tenders, listings
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.8.0
+Stable tag: 1.9.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -41,6 +41,16 @@ Yes, but it works best with themes that support modern WordPress templating.
 Yes. Developers can override or customize templates as needed.
 
 == Changelog ==
+
+= 1.9.0 =
+
+* Fix: tender and career status now uses the site time zone (`wp_date`) and the closing time. A tender that closes today at 3.00 PM is open until 3.00 PM and closed after. A tender with no closing time stays open until the end of the day. This applies to the classic views too. The cron emails keep the same schedule and wording, only the date calculation changed.
+* New: modern lists. Add `view="modern"` to `[tenders_list]` or `[careers_list]`. It adds Open and Closed tabs with counts, a search box, a table on wide screens and cards on tablets and phones, and the company logo. Status, days left, counts and order are recalculated in the browser, so cached pages stay correct. Without JavaScript all items still show. Attribute `band` (yes or no) controls the cream band behind the list.
+* New: modern single pages for tenders and careers, chosen in Settings (Tenders and Careers tabs). Petrol hero, summary band, styled content and tables, and a General Terms and Conditions block on tenders. The default stays Classic.
+* New: optional Tender Briefing fields (date, time, place, attendance). If the date is empty, the briefing is not shown.
+* New: settings for the General Terms and Conditions URL, the JobStreet URL and the recruitment email.
+* New: company logos on modern views, from the linked company (careers) or the matching issuer name (tenders).
+* Lists and pages without `view="modern"` and with the design setting on Classic look the same as 1.8.0.
 
 = 1.8.0 =
 
@@ -130,6 +140,10 @@ Yes. Developers can override or customize templates as needed.
 * Polished archive pages for Events, Tenders, and Careers
 
 == Upgrade Notice ==
+
+= 1.9.0 =
+
+Adds optional modern views for [tenders_list], [careers_list] and the single tender and career pages. Fixes tender and career open/closed status to use the site time zone and the closing time. No action required.
 
 = 1.8.0 =
 

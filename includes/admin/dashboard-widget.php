@@ -34,7 +34,7 @@ function metcpt_get_dashboard_counts() {
         return $cached;
     }
 
-    $today     = date( 'Y-m-d' );
+    $today     = wp_date( 'Y-m-d' );
     $threshold = (int) get_option( 'metcpt_closing_soon_days', 7 );
 
     // ── Events ────────────────────────────────────────────────────────────────
@@ -122,7 +122,7 @@ function metcpt_get_dashboard_counts() {
             $date_obj  = date_create( $close_date );
             if ( ! $date_obj ) continue;
 
-            $today_obj = new DateTime( 'today' );
+            $today_obj = new DateTime( wp_date( 'Y-m-d' ) );
             $is_past   = $date_obj < $today_obj;
             $days_left = (int) $today_obj->diff( $date_obj )->days;
 
@@ -197,7 +197,7 @@ function metcpt_get_dashboard_counts() {
             $date_obj  = date_create( $close_date );
             if ( ! $date_obj ) continue;
 
-            $today_obj = new DateTime( 'today' );
+            $today_obj = new DateTime( wp_date( 'Y-m-d' ) );
             $is_past   = $date_obj < $today_obj;
             $days_left = (int) $today_obj->diff( $date_obj )->days;
 

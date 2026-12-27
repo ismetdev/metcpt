@@ -17,6 +17,11 @@ unusually detailed. Dates are commit dates unless marked as an attribution.
 
 ---
 
+
+## 2026-12-27: 1.9.0 built (modern tenders and careers)
+
+Status fix with shared helpers in `includes/core/listing-status.php` (site time zone, optional close time, no time means end of day). Modern lists and single pages for tenders and careers, opt-in. Optional tender briefing fields, five new settings, company logos. Tested in a scratch WordPress: widths 320 to 1440, 0/1/5/30 items, 3.00 PM boundary with a mocked clock, no-JS, table cases. Not released yet.
+
 ## 2026-12-21, v1.8.0, modern events list (built, not released)
 
 `[events_list view="modern"]`: client-side tabs (Upcoming, Past, All), search, year filter, live count; cards for upcoming, month timeline for past; Add to calendar (Google, Outlook, .ics from `/?metcpt_ics=ID`, times in UTC); one Event JSON-LD block. Classic output is byte-identical to 1.7.1 (checked by comparing both functions in one WP process). Free-text `event_time` is read by `metcpt_parse_event_time()`, unreadable means all-day. Tested on a scratch WordPress with fixtures, not on a live site.

@@ -3,19 +3,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-// ── Helper: tender status ─────────────────────────────────────────────────────
-if ( ! function_exists( 'metcpt_get_tender_status' ) ) {
-    function metcpt_get_tender_status( $close_date_str ) {
-        if ( empty( $close_date_str ) ) return 'open';
-        $today      = new DateTime( 'today' );
-        $close_date = date_create( $close_date_str );
-        if ( ! $close_date ) return 'open';
-        if ( $close_date < $today ) return 'closed';
-        $threshold = (int) get_option( 'metcpt_closing_soon_days', 7 );
-        if ( (int) $today->diff( $close_date )->days <= $threshold ) return 'soon';
-        return 'open';
-    }
-}
+// metcpt_get_tender_status() lives in includes/core/listing-status.php since 1.9.0.
 
 // ── Helper: format tender date ────────────────────────────────────────────────
 if ( ! function_exists( 'metcpt_format_tender_date' ) ) {
@@ -60,6 +48,12 @@ if ( ! function_exists( 'metcpt_render_tender_single' ) ) {
     function metcpt_render_tender_single() {
         if ( ! is_singular( 'metcpt_tender' ) ) return;
 
+        // Modern design (Settings > Tenders). Classic is the default.
+        if ( function_exists( 'metcpt_mx_single_is_modern' ) && metcpt_mx_single_is_modern( 'tender' ) ) {
+            metcpt_mx_render_single( 'tender' );
+            return;
+        }
+
         global $post;
         $post_id = $post->ID;
 
@@ -79,7 +73,7 @@ if ( ! function_exists( 'metcpt_render_tender_single' ) ) {
         $tender_contact_phone     = get_post_meta( $post_id, 'tender_contact_phone',     true );
 
         // ── Status ────────────────────────────────────────────────────────────
-        $status       = metcpt_get_tender_status( $tender_close_date );
+        $status       = metcpt_get_tender_status( $tender_close_date, $tender_close_time );
         $close_fmt    = metcpt_format_tender_date( $tender_close_date );
         $publish_date = get_the_date( 'd M Y', $post_id );
         $excerpt      = get_the_excerpt( $post_id );

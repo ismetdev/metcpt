@@ -43,6 +43,7 @@ class MetCPT {
     private function load_modules() {
 
         // Core — always needed on every request
+        require_once METCPT_PATH . 'includes/core/listing-status.php';
         require_once METCPT_PATH . 'includes/core/post-types.php';
         require_once METCPT_PATH . 'includes/admin/cron.php';
         require_once METCPT_PATH . 'includes/admin/error-log.php';
@@ -70,6 +71,9 @@ class MetCPT {
         if ( ! is_admin() ) {
             require_once METCPT_PATH . 'includes/posts/shortcode-general.php';
             require_once METCPT_PATH . 'includes/posts/shortcode-news-grid.php';
+            require_once METCPT_PATH . 'includes/core/company-logos.php';
+            require_once METCPT_PATH . 'includes/core/listing-modern.php';
+            require_once METCPT_PATH . 'includes/core/single-modern.php';
             require_once METCPT_PATH . 'includes/events/event-time.php';
             require_once METCPT_PATH . 'includes/events/calendar.php';
             require_once METCPT_PATH . 'includes/events/shortcode-modern.php';
